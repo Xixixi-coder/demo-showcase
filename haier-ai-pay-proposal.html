@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>海尔智能冰箱 × 京东AI付 合作方案</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --jd-red: #E2231A;
+  --haier-blue: #0091D5;
+  --text-primary: #1C1C1E;
+  --text-secondary: #3A3A3C;
+  --text-tertiary: #636366;
+  --text-caption: #8E8E93;
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F2F2F7;
+  --bg-card: #FFFFFF;
+  --border: #E5E5EA;
+  --success: #34C759;
+}
+
+body {
+  font-family: -apple-system, 'PingFang SC', 'SF Pro Display', sans-serif;
+  background: var(--text-primary);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+.slide {
+  width: 100vw;
+  height: 100vh;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 120px;
+  position: relative;
+  background: var(--bg-primary);
+}
+
+.slide.active { display: flex; }
+
+/* Cover slide */
+.slide-cover {
+  background: linear-gradient(135deg, var(--text-primary) 0%, #2C2C2E 100%);
+  color: white;
+}
+
+.slide-cover .partnership {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 48px;
+}
+
+.slide-cover .brand {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.slide-cover .brand-jd { color: var(--jd-red); }
+.slide-cover .brand-haier { color: var(--haier-blue); }
+.slide-cover .brand-x { color: #8E8E93; font-weight: 300; font-size: 24px; }
+
+.slide-cover h1 {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 24px;
+  letter-spacing: -1px;
+}
+
+.slide-cover .subtitle {
+  font-size: 18px;
+  color: #AEAEB2;
+  font-weight: 400;
+}
+
+/* Section slides */
+.slide h2 {
+  font-size: 40px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+}
+
+.slide h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--text-secondary);
+}
+
+/* Stats grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  width: 100%;
+  max-width: 900px;
+}
+
+.stat-card {
+  background: var(--bg-secondary);
+  border-radius: 14px;
+  padding: 32px;
+  text-align: center;
+}
+
+.stat-card .number {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--jd-red);
+  margin-bottom: 8px;
+}
+
+.stat-card .label {
+  font-size: 14px;
+  color: var(--text-tertiary);
+}
+
+/* Content blocks */
+.content-row {
+  display: flex;
+  gap: 40px;
+  width: 100%;
+  max-width: 1000px;
+  align-items: flex-start;
+}
+
+.content-col {
+  flex: 1;
+}
+
+.point {
+  margin-bottom: 24px;
+}
+
+.point .title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.point .desc {
+  font-size: 14px;
+  color: var(--text-tertiary);
+  line-height: 1.6;
+}
+
+/* Flow */
+.flow-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 1000px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.flow-step {
+  background: var(--bg-secondary);
+  border-radius: 10px;
+  padding: 16px 20px;
+  text-align: center;
+  min-width: 120px;
+}
+
+.flow-step.highlight {
+  background: linear-gradient(135deg, var(--jd-red), #FF6B6B);
+  color: white;
+  box-shadow: 0 4px 16px rgba(226, 35, 26, 0.2);
+}
+
+.flow-step .step-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.flow-step .step-desc {
+  font-size: 11px;
+  margin-top: 4px;
+  opacity: 0.7;
+}
+
+.flow-arrow {
+  font-size: 18px;
+  color: var(--text-caption);
+}
+
+/* Advantage cards */
+.advantage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  width: 100%;
+  max-width: 900px;
+}
+
+.advantage-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.advantage-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--jd-red);
+}
+
+.advantage-card .icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.advantage-card .adv-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.advantage-card .adv-desc {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  line-height: 1.5;
+}
+
+/* Two-column benefit */
+.benefit-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  width: 100%;
+  max-width: 900px;
+}
+
+.benefit-col {
+  border-radius: 14px;
+  padding: 36px;
+}
+
+.benefit-col.jd {
+  background: linear-gradient(135deg, #FFF5F5, #FFFFFF);
+  border: 1px solid rgba(226, 35, 26, 0.15);
+}
+
+.benefit-col.haier {
+  background: linear-gradient(135deg, #F0F9FF, #FFFFFF);
+  border: 1px solid rgba(0, 145, 213, 0.15);
+}
+
+.benefit-col .col-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.benefit-col.jd .col-title { color: var(--jd-red); }
+.benefit-col.haier .col-title { color: var(--haier-blue); }
+
+.benefit-col .benefit-item {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+  padding-left: 20px;
+  position: relative;
+  line-height: 1.5;
+}
+
+.benefit-col .benefit-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.benefit-col.jd .benefit-item::before { background: var(--jd-red); }
+.benefit-col.haier .benefit-item::before { background: var(--haier-blue); }
+
+/* Timeline */
+.timeline {
+  width: 100%;
+  max-width: 800px;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 28px;
+  position: relative;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 55px;
+  top: 32px;
+  bottom: -28px;
+  width: 2px;
+  background: var(--border);
+}
+
+.timeline-item:last-child::before { display: none; }
+
+.timeline-phase {
+  width: 110px;
+  flex-shrink: 0;
+}
+
+.timeline-phase .phase-label {
+  background: var(--bg-secondary);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  display: inline-block;
+}
+
+.timeline-content {
+  flex: 1;
+  padding-left: 24px;
+}
+
+.timeline-content .tl-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.timeline-content .tl-desc {
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+/* CTA slide */
+.slide-cta {
+  background: linear-gradient(135deg, var(--text-primary) 0%, #2C2C2E 100%);
+  color: white;
+  text-align: center;
+}
+
+.slide-cta h2 {
+  color: white;
+  font-size: 36px;
+  margin-bottom: 32px;
+}
+
+.cta-points {
+  list-style: none;
+  margin-bottom: 48px;
+}
+
+.cta-points li {
+  font-size: 18px;
+  color: #AEAEB2;
+  margin-bottom: 14px;
+}
+
+.cta-points li strong {
+  color: white;
+  font-weight: 600;
+}
+
+.cta-ask {
+  background: var(--jd-red);
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 16px 48px;
+  border-radius: 10px;
+  display: inline-block;
+}
+
+/* Section label */
+.section-label {
+  position: absolute;
+  top: 40px;
+  left: 120px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-caption);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Page indicator */
+.page-indicator {
+  position: absolute;
+  bottom: 32px;
+  right: 120px;
+  font-size: 12px;
+  color: var(--text-caption);
+}
+
+.slide-cover .page-indicator,
+.slide-cta .page-indicator {
+  color: #636366;
+}
+
+/* Navigation hint */
+.nav-hint {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: #8E8E93;
+  background: rgba(0,0,0,0.6);
+  padding: 6px 16px;
+  border-radius: 20px;
+  z-index: 100;
+  opacity: 0.7;
+  transition: opacity 0.3s;
+}
+
+/* Scenario visual */
+.scenario-visual {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  width: 100%;
+  max-width: 900px;
+  margin-top: 20px;
+}
+
+.scenario-device {
+  width: 200px;
+  height: 280px;
+  background: linear-gradient(180deg, #1C1C1E, #2C2C2E);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  flex-shrink: 0;
+  border: 2px solid #3A3A3C;
+}
+
+.scenario-device .device-icon { font-size: 48px; margin-bottom: 12px; }
+.scenario-device .device-label {
+  font-size: 13px;
+  color: #AEAEB2;
+  text-align: center;
+}
+
+.scenario-desc {
+  flex: 1;
+}
+
+.scenario-desc .scene-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.scenario-desc .scene-points {
+  list-style: none;
+}
+
+.scenario-desc .scene-points li {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  padding-left: 24px;
+  position: relative;
+  line-height: 1.5;
+}
+
+.scenario-desc .scene-points li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--jd-red);
+  font-weight: 600;
+}
+
+/* Dark slide variant */
+.slide-dark {
+  background: linear-gradient(135deg, var(--text-primary) 0%, #2C2C2E 100%);
+  color: white;
+}
+.slide-dark h2 { color: white; }
+.slide-dark .section-label { color: #636366; }
+</style>
+</head>
+<body>
+
+<!-- Slide 1: Cover -->
+<div class="slide slide-cover active" data-slide="1">
+  <div class="partnership">
+    <span class="brand brand-haier">海尔智家</span>
+    <span class="brand-x">×</span>
+    <span class="brand brand-jd">京东AI付</span>
+  </div>
+  <h1>智能终端支付<br>合作方案</h1>
+  <div class="subtitle">2026年6月 · 立项评审</div>
+  <div class="page-indicator">1 / 8</div>
+</div>
+
+<!-- Slide 2: Market Opportunity -->
+<div class="slide" data-slide="2">
+  <div class="section-label">市场机会</div>
+  <h2>智能终端正在成为新的支付入口</h2>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="number">5,000台</div>
+      <div class="label">海尔带屏冰箱在售规模</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">5万+</div>
+      <div class="label">AI付存量用户基础</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">语音优先</div>
+      <div class="label">厨房手忙场景的自然交互方式</div>
+    </div>
+  </div>
+  <div style="margin-top: 40px; max-width: 700px; text-align: center;">
+    <p style="font-size: 16px; color: var(--text-tertiary); line-height: 1.6;">
+      智能冰箱带屏设备已完成「看」和「问」的闭环，但「买」的最后一步——支付，仍依赖手机跳转。<br>
+      <strong style="color: var(--text-primary);">谁先把支付做进终端，谁就占住家庭消费的新入口。</strong>
+    </p>
+  </div>
+  <div class="page-indicator">2 / 8</div>
+</div>
+
+<!-- Slide 3: Scenario -->
+<div class="slide" data-slide="3">
+  <div class="section-label">场景</div>
+  <h2>从「看到」到「买到」，闭环发生在冰箱前</h2>
+  <div class="scenario-visual">
+    <div class="scenario-device">
+      <div class="device-icon">🧊</div>
+      <div class="device-label">海尔智能冰箱<br>带屏 · 带语音 · 带AI</div>
+    </div>
+    <div class="scenario-desc">
+      <div class="scene-title">典型场景：食材到期一键补货</div>
+      <ul class="scene-points">
+        <li>冰箱识别食材即将过期，主动提醒</li>
+        <li>用户语音确认补货，无需拿手机</li>
+        <li>AI付声纹验证身份，完成支付</li>
+        <li>订单自动下达京东，次日送达</li>
+      </ul>
+    </div>
+  </div>
+  <div class="page-indicator">3 / 8</div>
+</div>
+
+<!-- Slide 4: Partnership Model -->
+<div class="slide" data-slide="4">
+  <div class="section-label">合作模式</div>
+  <h2>软硬结合，各取所长</h2>
+  <div class="content-row">
+    <div class="content-col">
+      <h3 style="color: var(--haier-blue);">海尔提供</h3>
+      <div class="point">
+        <div class="title">硬件终端</div>
+        <div class="desc">带屏冰箱设备 + 麦克风阵列 + 语音唤醒</div>
+      </div>
+      <div class="point">
+        <div class="title">用户场景</div>
+        <div class="desc">食材管理、菜谱推荐、家庭采购等高频入口</div>
+      </div>
+      <div class="point">
+        <div class="title">装机规模</div>
+        <div class="desc">带屏冰箱产品线的出货量与存量用户</div>
+      </div>
+    </div>
+    <div class="content-col">
+      <h3 style="color: var(--jd-red);">京东AI付提供</h3>
+      <div class="point">
+        <div class="title">支付能力</div>
+        <div class="desc">免密支付 + 声纹核验 + 多支付方式智能路由</div>
+      </div>
+      <div class="point">
+        <div class="title">AI决策</div>
+        <div class="desc">支付方式智能推荐，优惠自动匹配</div>
+      </div>
+      <div class="point">
+        <div class="title">供应链</div>
+        <div class="desc">京东商品库 + 物流履约，支付到交付一体化</div>
+      </div>
+    </div>
+  </div>
+  <div class="page-indicator">4 / 8</div>
+</div>
+
+<!-- Slide 5: Product Flow -->
+<div class="slide" data-slide="5">
+  <div class="section-label">产品方案</div>
+  <h2>核心体验：语音下单 → 声纹验证 → 完成支付</h2>
+  <div class="flow-container">
+    <div class="flow-step">
+      <div class="step-name">食材识别</div>
+      <div class="step-desc">冰箱AI检测</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+      <div class="step-name">语音确认</div>
+      <div class="step-desc">用户说"帮我下单"</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step highlight">
+      <div class="step-name">AI付推荐</div>
+      <div class="step-desc">智能选择支付方式</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step highlight">
+      <div class="step-name">声纹验证</div>
+      <div class="step-desc">说话即验证身份</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step highlight">
+      <div class="step-name">免密支付</div>
+      <div class="step-desc">无感完成扣款</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+      <div class="step-name">配送履约</div>
+      <div class="step-desc">京东物流次日达</div>
+    </div>
+  </div>
+  <div style="margin-top: 40px; text-align: center; max-width: 700px;">
+    <p style="font-size: 14px; color: var(--text-tertiary); line-height: 1.6;">
+      全程无需手机介入 · 从意图到支付完成 &lt; 10秒 · 声纹替代密码，手忙场景零门槛
+    </p>
+  </div>
+  <div class="page-indicator">5 / 8</div>
+</div>
+
+<!-- Slide 6: Advantages -->
+<div class="slide" data-slide="6">
+  <div class="section-label">差异化优势</div>
+  <h2>为什么是 AI付</h2>
+  <div class="advantage-grid">
+    <div class="advantage-card">
+      <div class="icon">🗣️</div>
+      <div class="adv-title">声纹核验</div>
+      <div class="adv-desc">基于对话过程自然采集声纹，无需额外操作即可完成身份验证，厨房场景体验最优</div>
+    </div>
+    <div class="advantage-card">
+      <div class="icon">🧠</div>
+      <div class="adv-title">智能支付决策</div>
+      <div class="adv-desc">根据订单金额、优惠活动、用户偏好，自动推荐最优支付方式，省钱不费脑</div>
+    </div>
+    <div class="advantage-card">
+      <div class="icon">🔐</div>
+      <div class="adv-title">安全可靠</div>
+      <div class="adv-desc">声纹+设备+行为多因子验证，单笔限额管控，兼顾便捷与安全</div>
+    </div>
+  </div>
+  <div style="margin-top: 36px; text-align: center;">
+    <p style="font-size: 14px; color: var(--text-tertiary);">
+      对比方案：手机扫码（需拿手机）· 密码输入（冰箱键盘交互差）· 指纹（需额外硬件）
+    </p>
+  </div>
+  <div class="page-indicator">6 / 8</div>
+</div>
+
+<!-- Slide 7: Mutual Benefits -->
+<div class="slide" data-slide="7">
+  <div class="section-label">合作收益</div>
+  <h2>双方价值</h2>
+  <div class="benefit-row">
+    <div class="benefit-col jd">
+      <div class="col-title">京东侧价值</div>
+      <div class="benefit-item">打开家庭消费场景的新支付入口</div>
+      <div class="benefit-item">AI付在 IoT 终端的标杆案例</div>
+      <div class="benefit-item">高频食材采购带来稳定交易流水</div>
+      <div class="benefit-item">积累声纹等多模态支付能力</div>
+    </div>
+    <div class="benefit-col haier">
+      <div class="col-title">海尔侧价值</div>
+      <div class="benefit-item">冰箱从「管理工具」升级为「消费入口」</div>
+      <div class="benefit-item">用户粘性提升，日活数据增长</div>
+      <div class="benefit-item">差异化卖点，提升高端产品溢价</div>
+      <div class="benefit-item">接入京东供应链，补齐电商能力</div>
+    </div>
+  </div>
+  <div class="page-indicator">7 / 8</div>
+</div>
+
+<!-- Slide 8: Roadmap & Ask -->
+<div class="slide slide-cta" data-slide="8">
+  <h2>落地计划</h2>
+  <ul class="cta-points">
+    <li><strong>第一阶段（Q3）</strong>：技术对接 + 声纹方案联调</li>
+    <li><strong>第二阶段（Q4）</strong>：定向机型灰度测试</li>
+    <li><strong>第三阶段（Q1 2027）</strong>：海尔带屏冰箱全量上线</li>
+  </ul>
+  <div class="cta-ask">申请立项，启动技术对接</div>
+  <div class="page-indicator" style="color: #636366;">8 / 8</div>
+</div>
+
+<!-- Navigation hint -->
+<div class="nav-hint">← → 键翻页 · 点击两侧也可切换</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let current = 0;
+
+function goTo(index) {
+  if (index < 0 || index >= slides.length) return;
+  slides[current].classList.remove('active');
+  current = index;
+  slides[current].classList.add('active');
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+    e.preventDefault();
+    goTo(current + 1);
+  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    goTo(current - 1);
+  }
+});
+
+document.addEventListener('click', (e) => {
+  const x = e.clientX / window.innerWidth;
+  if (x > 0.6) goTo(current + 1);
+  else if (x < 0.4) goTo(current - 1);
+});
+
+// Hide nav hint after 5s
+setTimeout(() => {
+  document.querySelector('.nav-hint').style.opacity = '0';
+}, 5000);
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo速成 - 作品展示</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, 'PingFang SC', sans-serif; background: #0a0a0a; color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; }
+h1 { font-size: 36px; margin-bottom: 8px; }
+.subtitle { color: #888; font-size: 16px; margin-bottom: 48px; }
+.cards { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 560px; }
+a.card { display: block; padding: 24px 28px; background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 14px; text-decoration: none; color: #fff; transition: all 0.2s; }
+a.card:hover { border-color: #FF5722; background: #1f1a18; transform: translateY(-2px); }
+.card-title { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+.card-desc { font-size: 14px; color: #888; }
+.card-tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 4px; margin-top: 10px; font-weight: 500; }
+.tag-demo { background: rgba(79,195,247,0.15); color: #4FC3F7; }
+.tag-ppt { background: rgba(255,87,34,0.15); color: #FF5722; }
+.tag-intro { background: rgba(102,187,106,0.15); color: #66BB6A; }
+.footer { margin-top: 48px; color: #555; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Demo速成</h1>
+<p class="subtitle">PM演示工具箱 — 作品展示</p>
+<div class="cards">
+  <a class="card" href="mcdonalds-ai-pay-full-demo.html">
+    <div class="card-title">麦当劳 × AI付 交互原型</div>
+    <div class="card-desc">麦当劳点餐语音支付全流程，对话式交互演示</div>
+    <span class="card-tag tag-demo">交互原型</span>
+  </a>
+  <a class="card" href="haier-fridge-ai-pay-demo.html">
+    <div class="card-title">海尔冰箱 × AI付 交互原型</div>
+    <div class="card-desc">智能冰箱屏幕语音支付全流程，支持自动播放</div>
+    <span class="card-tag tag-demo">交互原型</span>
+  </a>
+  <a class="card" href="haier-ai-pay-proposal.html">
+    <div class="card-title">海尔 × AI付 合作方案</div>
+    <div class="card-desc">8页沟通幻灯片，含真实数据，键盘翻页即演</div>
+    <span class="card-tag tag-ppt">沟通PPT</span>
+  </a>
+  <a class="card" href="demo-skill-competition-intro.html">
+    <div class="card-title">Skill 能力介绍</div>
+    <div class="card-desc">demo-generator skill 完整能力展示，含即时编辑演示</div>
+    <span class="card-tag tag-intro">比赛介绍</span>
+  </a>
+  <a class="card" href="haier-fridge-ai-pay-video.mp4">
+    <div class="card-title">海尔冰箱 × AI付 演示视频</div>
+    <div class="card-desc">交互原型自动播放录制，35秒完整流程</div>
+    <span class="card-tag" style="background:rgba(171,71,188,0.15);color:#AB47BC;">视频</span>
+  </a>
+</div>
+<p class="footer">Powered by demo-generator skill · Claude Code</p>
+</body>
+</html>

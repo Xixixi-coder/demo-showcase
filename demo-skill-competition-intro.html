@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo速成 — 比赛介绍</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --accent: #FF5722;
+  --accent-soft: #FF8A65;
+  --accent-glow: rgba(255, 87, 34, 0.12);
+  --text-primary: #FFFFFF;
+  --text-secondary: #B0B0B0;
+  --text-dim: #666666;
+  --bg: #0a0a0a;
+  --bg-card: #141414;
+  --border: #222222;
+  --success: #4CAF50;
+  --font-display: 'Noto Sans SC', 'Space Grotesk', sans-serif;
+  --font-body: 'Space Grotesk', 'Noto Sans SC', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+/* Stage: fixed 16:9 */
+.stage {
+  width: 1920px;
+  height: 1080px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: center center;
+}
+
+.slide {
+  width: 1920px;
+  height: 1080px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 100px 160px;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.slide.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.slide.active .anim-up { animation: fadeUp 0.7s ease forwards; }
+.slide.active .anim-scale { animation: scaleIn 0.6s ease forwards; }
+.slide.active .anim-right { animation: slideRight 0.6s ease forwards; }
+.slide.active .d1 { animation-delay: 0.1s; }
+.slide.active .d2 { animation-delay: 0.2s; }
+.slide.active .d3 { animation-delay: 0.3s; }
+.slide.active .d4 { animation-delay: 0.4s; }
+.slide.active .d5 { animation-delay: 0.5s; }
+.slide.active .d6 { animation-delay: 0.6s; }
+
+.anim-up, .anim-scale, .anim-right { opacity: 0; }
+
+/* Typography */
+h1 { font-family: var(--font-display); font-size: 72px; font-weight: 900; letter-spacing: -2px; line-height: 1.1; }
+h2 { font-family: var(--font-display); font-size: 48px; font-weight: 700; letter-spacing: -1px; margin-bottom: 48px; text-align: center; }
+h3 { font-size: 20px; font-weight: 600; }
+
+.accent { color: var(--accent); }
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Page number */
+.page-num {
+  position: absolute;
+  bottom: 40px;
+  right: 80px;
+  font-size: 14px;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.section-tag {
+  position: absolute;
+  top: 48px;
+  left: 80px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* Cards */
+.card-grid {
+  display: grid;
+  gap: 24px;
+  width: 100%;
+}
+
+.card-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.card-grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.card:hover::before { opacity: 1; }
+
+.card-icon { font-size: 32px; margin-bottom: 16px; }
+.card-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.card-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+/* Flow */
+.flow-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.flow-node {
+  flex: 1;
+  text-align: center;
+  padding: 20px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.flow-node.highlight {
+  border-color: var(--accent);
+  background: var(--accent-glow);
+}
+
+.flow-node .fn-num { font-size: 11px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+.flow-node .fn-title { font-size: 14px; font-weight: 600; }
+.flow-node .fn-desc { font-size: 11px; color: var(--text-dim); margin-top: 4px; }
+.flow-arrow { color: var(--text-dim); font-size: 16px; flex-shrink: 0; }
+
+/* Table */
+.compare-tbl { width: 100%; border-collapse: collapse; }
+.compare-tbl th { padding: 12px 16px; text-align: left; font-size: 13px; color: var(--text-dim); border-bottom: 1px solid var(--border); font-weight: 600; }
+.compare-tbl td { padding: 14px 16px; font-size: 15px; border-bottom: 1px solid rgba(34,34,34,0.6); }
+.compare-tbl td:first-child { font-weight: 600; color: var(--text-primary); width: 130px; }
+.compare-tbl td:nth-child(2) { color: var(--text-dim); }
+.compare-tbl td:nth-child(3) { color: var(--text-primary); font-weight: 500; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; margin-left: 8px; }
+.tag-g { background: rgba(76,175,80,0.15); color: var(--success); }
+.tag-r { background: rgba(255,87,34,0.12); color: var(--accent); }
+
+/* Big stat */
+.stat-row { display: flex; gap: 64px; }
+.stat-item { text-align: center; }
+.stat-num { font-size: 56px; font-weight: 900; font-family: var(--font-display); color: var(--accent); }
+.stat-label { font-size: 14px; color: var(--text-secondary); margin-top: 8px; }
+
+/* System diagram */
+.sys-row { display: flex; align-items: center; gap: 16px; justify-content: center; }
+.sys-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 24px; text-align: center; }
+.sys-box.core { border-color: var(--accent); box-shadow: 0 0 24px rgba(255,87,34,0.1); }
+.sys-box .sb-name { font-size: 14px; font-weight: 700; }
+.sys-box .sb-role { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+.sys-arrow { color: var(--text-dim); }
+
+/* Cover decoration */
+.cover-deco {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle at center, rgba(255,87,34,0.06) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(20%, -20%);
+}
+
+/* Progress */
+.progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--accent); z-index: 999; transition: width 0.4s; }
+
+/* Debug panel */
+.debug-panel {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 280px;
+  background: rgba(10,10,10,0.95);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  z-index: 99999;
+  display: none;
+  font-size: 12px;
+}
+
+.debug-panel.visible { display: block; }
+.debug-panel h4 { font-size: 13px; margin-bottom: 12px; color: var(--accent); }
+.debug-row { margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
+.debug-row label { color: var(--text-secondary); }
+.debug-row input[type="range"] { width: 120px; accent-color: var(--accent); }
+.debug-btn { background: var(--accent); color: white; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: 600; }
+.debug-btn.ghost { background: transparent; border: 1px solid var(--border); color: var(--text-secondary); }
+
+/* Edit mode */
+.edit-mode [contenteditable="true"] { outline: 1px dashed var(--accent); outline-offset: 2px; cursor: text; }
+.edit-indicator { position: fixed; top: 20px; left: 20px; background: var(--accent); color: white; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; z-index: 99999; display: none; }
+.edit-indicator.visible { display: block; }
+
+/* Nav hint */
+.nav-hint { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); font-size: 12px; color: var(--text-dim); background: rgba(20,20,20,0.9); border: 1px solid var(--border); padding: 6px 16px; border-radius: 20px; z-index: 100; transition: opacity 0.5s; }
+
+@media print { .debug-panel, .edit-indicator, .nav-hint, .progress { display: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="edit-indicator" id="editInd">编辑模式 · 点击文字修改 · 按E退出</div>
+
+<div class="stage" id="stage">
+
+<!-- Slide 1: Cover -->
+<div class="slide active">
+  <div class="cover-deco"></div>
+  <div style="text-align: left; width: 100%;">
+    <div class="anim-up d1" style="font-size: 14px; color: var(--accent); font-weight: 600; letter-spacing: 3px; margin-bottom: 24px;">CLAUDE SKILL · PM TOOLKIT</div>
+    <h1 class="anim-up d2"><span class="accent">Demo</span>速成</h1>
+    <p class="anim-up d3" style="font-size: 22px; color: var(--text-secondary); margin-top: 28px; max-width: 700px; line-height: 1.6;">一个帮 PM 挖透需求、生成 Demo、验证说服力、<br>输出多版本的 AI Skill 系统</p>
+  </div>
+  <div class="page-num">1 / 12</div>
+</div>
+
+<!-- Slide 2: Problem -->
+<div class="slide">
+  <div class="section-tag">01 问题</div>
+  <h2 class="anim-up">PM 做 Demo 的<span class="accent">三重困境</span></h2>
+  <div class="card-grid card-grid-3">
+    <div class="card anim-scale d1">
+      <div class="card-icon">⏱️</div>
+      <div class="card-title">太慢</div>
+      <div class="card-desc">Figma 拖拽连线 + 等设计师排期，一个完整 demo 要 2-5 天</div>
+    </div>
+    <div class="card anim-scale d2">
+      <div class="card-icon">🎨</div>
+      <div class="card-title">门槛高</div>
+      <div class="card-desc">PM 不擅长视觉设计，做出来「能用但不能看」，丧失说服力</div>
+    </div>
+    <div class="card anim-scale d3">
+      <div class="card-icon">🎯</div>
+      <div class="card-title">没重点</div>
+      <div class="card-desc">所有步骤平均用力，给不同人看还得重做一遍</div>
+    </div>
+  </div>
+  <div class="page-num">2 / 12</div>
+</div>
+
+<!-- Slide 3: Insight -->
+<div class="slide">
+  <div class="section-tag">02 洞察</div>
+  <div class="anim-scale" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 64px 80px; max-width: 900px; text-align: center;">
+    <p style="font-size: 28px; font-weight: 500; line-height: 1.8;">Demo 的质量不取决于像素精度，<br>取决于你有没有想清楚三件事：</p>
+    <p style="font-size: 32px; font-weight: 700; margin-top: 24px;"><span class="accent">给谁看</span> · <span class="accent">该得出什么结论</span> · <span class="accent">产品灵魂是什么</span></p>
+  </div>
+  <p class="anim-up d3" style="margin-top: 36px; font-size: 18px; color: var(--text-secondary);">想清楚了，5 分钟出一个有说服力的 demo；没想清楚，画三天也是一堆好看但没重点的页面。</p>
+  <div class="page-num">3 / 12</div>
+</div>
+
+<!-- Slide 4: Workflow -->
+<div class="slide">
+  <div class="section-tag">03 方案</div>
+  <h2 class="anim-up">六阶段工作流</h2>
+  <div class="flow-line anim-up d2">
+    <div class="flow-node"><div class="fn-num">01</div><div class="fn-title">拷打需求</div><div class="fn-desc">逐个追问</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node"><div class="fn-num">02</div><div class="fn-title">锁定方向</div><div class="fn-desc">视觉锚点</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node highlight"><div class="fn-num">03</div><div class="fn-title">生成 Demo</div><div class="fn-desc">核心高光</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node"><div class="fn-num">04</div><div class="fn-title">自检迭代</div><div class="fn-desc">7项清单</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node highlight"><div class="fn-num">05</div><div class="fn-title">反向拷打</div><div class="fn-desc">模拟质疑</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node"><div class="fn-num">06</div><div class="fn-title">多版输出</div><div class="fn-desc">受众适配</div></div>
+  </div>
+  <div class="page-num">4 / 12</div>
+</div>
+
+<!-- Slide 5: vs Figma -->
+<div class="slide">
+  <div class="section-tag">04 差异</div>
+  <h2 class="anim-up">对比传统工具</h2>
+  <table class="compare-tbl anim-up d2" style="max-width: 1000px;">
+    <thead><tr><th>维度</th><th>Figma / 原型工具</th><th>PM 演示工具箱</th></tr></thead>
+    <tbody>
+      <tr><td>起点</td><td>页面长什么样</td><td>观众该得出什么结论<span class="tag tag-g">意图驱动</span></td></tr>
+      <tr><td>耗时</td><td>2-5 天</td><td>5-15 分钟<span class="tag tag-g">快</span></td></tr>
+      <tr><td>判断力</td><td>使用者自行决定</td><td>主动判断核心/非核心<span class="tag tag-g">有观点</span></td></tr>
+      <tr><td>多受众</td><td>每个受众重做一遍</td><td>一源多版自动适配<span class="tag tag-g">零成本</span></td></tr>
+      <tr><td>调试</td><td>回工具里改了再导出</td><td>浏览器内即时编辑<span class="tag tag-g">所见即所得</span></td></tr>
+      <tr><td>后续</td><td>仅演示用</td><td>Demo → PRD 反哺 + 视频<span class="tag tag-g">可延伸</span></td></tr>
+    </tbody>
+  </table>
+  <div class="page-num">5 / 12</div>
+</div>
+
+<!-- Slide 6: Capabilities -->
+<div class="slide">
+  <div class="section-tag">05 能力</div>
+  <h2 class="anim-up">核心能力矩阵</h2>
+  <div class="card-grid card-grid-3" style="max-width: 1100px;">
+    <div class="card anim-scale d1"><div class="card-icon">🔥</div><div class="card-title">拷打即产品力</div><div class="card-desc">结构化追问帮你想清楚产品逻辑</div></div>
+    <div class="card anim-scale d2"><div class="card-icon">🧠</div><div class="card-title">内置判断力</div><div class="card-desc">自动识别核心步骤、过滤噪音</div></div>
+    <div class="card anim-scale d3"><div class="card-icon">✏️</div><div class="card-title">即时调试</div><div class="card-desc">浏览器内直接改文案、调样式</div></div>
+    <div class="card anim-scale d4"><div class="card-icon">🎯</div><div class="card-title">反向拷打</div><div class="card-desc">模拟受众来挑刺，堵住漏洞</div></div>
+    <div class="card anim-scale d5"><div class="card-icon">🔄</div><div class="card-title">一源多版</div><div class="card-desc">客户版/沟通版/传播版零成本切换</div></div>
+    <div class="card anim-scale d6"><div class="card-icon">🎬</div><div class="card-title">视频输出</div><div class="card-desc">一键录制 Demo 为 MP4 演示视频</div></div>
+  </div>
+  <div class="page-num">6 / 12</div>
+</div>
+
+<!-- Slide 7: Inline Edit Demo -->
+<div class="slide">
+  <div class="section-tag">06 即时调试</div>
+  <h2 class="anim-up">生成即可调试，无需回到 AI</h2>
+  <div class="card-grid card-grid-2 anim-up d2" style="max-width: 900px;">
+    <div class="card">
+      <div class="card-title" style="color: var(--accent);">按 E — 编辑模式</div>
+      <div class="card-desc" style="margin-top: 12px; line-height: 2;">
+        点击任何文字直接修改<br>
+        Ctrl+S 保存（刷新不丢失）<br>
+        再按 E 退出编辑
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color: var(--accent);">按 D — 样式面板</div>
+      <div class="card-desc" style="margin-top: 12px; line-height: 2;">
+        主题色快速切换<br>
+        字号/间距/动画速度滑块<br>
+        导出修改后的 HTML
+      </div>
+    </div>
+  </div>
+  <p class="anim-up d4" style="margin-top: 32px; font-size: 16px; color: var(--text-secondary); text-align: center;">现在就试试：按 <span style="background: var(--accent-glow); border: 1px solid var(--accent); padding: 2px 10px; border-radius: 4px; font-weight: 600;">E</span> 进入编辑模式，按 <span style="background: var(--accent-glow); border: 1px solid var(--accent); padding: 2px 10px; border-radius: 4px; font-weight: 600;">D</span> 打开调试面板</p>
+  <div class="page-num">7 / 12</div>
+</div>
+
+<!-- Slide 8: Memory & Evolution -->
+<div class="slide">
+  <div class="section-tag">07 记忆与进化</div>
+  <h2 class="anim-up">越用越聪明</h2>
+  <div class="card-grid card-grid-2 anim-up d2" style="max-width: 900px;">
+    <div class="card">
+      <div class="card-icon">🧠</div>
+      <div class="card-title">用户记忆</div>
+      <div class="card-desc">记住你的身份、品牌色、偏好、历史 demo。下次对话无需重复说明，自动复用已有上下文。</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">📈</div>
+      <div class="card-title">领域自进化</div>
+      <div class="card-desc">每次反馈提炼为规则写入知识库。"不要说签约" → 永久禁用。别人 copy 文件，copy 不走积累。</div>
+    </div>
+  </div>
+  <div class="anim-up d4" style="margin-top: 36px; display: flex; align-items: center; gap: 16px; justify-content: center;">
+    <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 20px; font-size: 13px;">使用 Demo</div>
+    <span style="color: var(--accent);">→</span>
+    <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 20px; font-size: 13px;">用户反馈</div>
+    <span style="color: var(--accent);">→</span>
+    <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 20px; font-size: 13px;">提炼规则</div>
+    <span style="color: var(--accent);">→</span>
+    <div style="background: var(--accent-glow); border: 1px solid var(--accent); border-radius: 8px; padding: 12px 20px; font-size: 13px; font-weight: 600;">永不重犯</div>
+  </div>
+  <div class="page-num">8 / 12</div>
+</div>
+
+<!-- Slide 9: Skill Ecosystem -->
+<div class="slide">
+  <div class="section-tag">08 生态</div>
+  <h2 class="anim-up">7 个 Skill 协作的系统</h2>
+  <div class="sys-row anim-up d2">
+    <div class="sys-box"><div class="sb-name">grill-me</div><div class="sb-role">追问引擎</div></div>
+    <div class="sys-arrow">→</div>
+    <div class="sys-box core"><div class="sb-name">demo-generator</div><div class="sb-role">主控编排</div></div>
+    <div class="sys-arrow">←</div>
+    <div class="sys-box"><div class="sb-name">frontend-design</div><div class="sb-role">视觉规范</div></div>
+  </div>
+  <div class="sys-row anim-up d3" style="margin-top: 16px;">
+    <div class="sys-box"><div class="sb-name">frontend-slides</div><div class="sb-role">高质量幻灯片</div></div>
+    <div class="sys-arrow">→</div>
+    <div class="sys-box core"><div class="sb-name">demo-generator</div><div class="sb-role">多格式输出</div></div>
+    <div class="sys-arrow">←</div>
+    <div class="sys-box"><div class="sb-name">pm-skills</div><div class="sb-role">产品方法论</div></div>
+  </div>
+  <div class="sys-row anim-up d4" style="margin-top: 16px;">
+    <div class="sys-box"><div class="sb-name">problem-clarity</div><div class="sb-role">评判引擎</div></div>
+    <div class="sys-arrow">→</div>
+    <div class="sys-box core"><div class="sb-name">demo-generator</div><div class="sb-role">质量自检</div></div>
+    <div class="sys-arrow">←</div>
+    <div class="sys-box"><div class="sb-name">prd-critic</div><div class="sb-role">方案评估</div></div>
+  </div>
+  <p class="anim-up d5" style="margin-top: 28px; font-size: 14px; color: var(--text-dim); text-align: center;">单独复制一个文件 ≠ 拥有整个系统</p>
+  <div class="page-num">9 / 12</div>
+</div>
+
+<!-- Slide 10: Output -->
+<div class="slide">
+  <div class="section-tag">09 产出</div>
+  <h2 class="anim-up">多形态输出</h2>
+  <div class="card-grid card-grid-3 anim-up d2" style="max-width: 1000px;">
+    <div class="card" style="text-align: center;">
+      <div class="card-icon">📱</div>
+      <div class="card-title">交互原型</div>
+      <div class="card-desc">手机壳 + 对话流<br>自动播放 · 场景切换</div>
+    </div>
+    <div class="card" style="text-align: center;">
+      <div class="card-icon">📊</div>
+      <div class="card-title">沟通幻灯片</div>
+      <div class="card-desc">每页一个结论<br>键盘翻页 · 受众适配</div>
+    </div>
+    <div class="card" style="text-align: center;">
+      <div class="card-icon">🎬</div>
+      <div class="card-title">演示视频</div>
+      <div class="card-desc">MP4 录制<br>一键生成 · 可分享</div>
+    </div>
+  </div>
+  <p class="anim-up d4" style="margin-top: 32px; font-size: 15px; color: var(--text-secondary); text-align: center;">所有输出：单文件零依赖 · 内置即时编辑 · 双击即开 · 微信直接发</p>
+  <div class="page-num">10 / 12</div>
+</div>
+
+<!-- Slide 11: Results -->
+<div class="slide">
+  <div class="section-tag">10 效果</div>
+  <h2 class="anim-up">实际验证</h2>
+  <div class="stat-row anim-scale d2">
+    <div class="stat-item"><div class="stat-num">5min</div><div class="stat-label">需求到 Demo</div></div>
+    <div class="stat-item"><div class="stat-num">3版</div><div class="stat-label">一次拷打多版</div></div>
+    <div class="stat-item"><div class="stat-num">0</div><div class="stat-label">设计师依赖</div></div>
+    <div class="stat-item"><div class="stat-num">7+</div><div class="stat-label">协作 Skill 数</div></div>
+  </div>
+  <div class="card-grid card-grid-3 anim-up d4" style="max-width: 1000px;">
+    <div class="card"><div class="card-title">麦当劳 × AI付</div><div class="card-desc">语音支付原型，品牌色卡片，新老用户切换</div></div>
+    <div class="card"><div class="card-title">海尔冰箱 × AI付</div><div class="card-desc">IoT终端支付，声纹高亮，深色冰箱屏 UI</div></div>
+    <div class="card"><div class="card-title">合作方案 PPT</div><div class="card-desc">8页沟通幻灯片，双方价值分栏</div></div>
+  </div>
+  <div class="page-num">11 / 12</div>
+</div>
+
+<!-- Slide 12: Summary -->
+<div class="slide">
+  <div class="section-tag">SUMMARY</div>
+  <h2 class="anim-up" style="margin-bottom: 36px;">核心价值</h2>
+  <div style="max-width: 800px; text-align: left;">
+    <p class="anim-right d1" style="font-size: 22px; margin-bottom: 20px; line-height: 1.6;"><span class="accent">→</span> &nbsp;不是画图工具，是<strong>思考工具</strong></p>
+    <p class="anim-right d2" style="font-size: 22px; margin-bottom: 20px; line-height: 1.6;"><span class="accent">→</span> &nbsp;不是做完就完，是<strong>验证闭环</strong></p>
+    <p class="anim-right d3" style="font-size: 22px; margin-bottom: 20px; line-height: 1.6;"><span class="accent">→</span> &nbsp;不是一次性产出，是<strong>可进化系统</strong></p>
+    <p class="anim-right d4" style="font-size: 22px; margin-bottom: 20px; line-height: 1.6;"><span class="accent">→</span> &nbsp;不是单点工具，是<strong>技能生态</strong></p>
+  </div>
+  <div class="anim-scale d5" style="margin-top: 40px; border: 1px solid var(--accent); border-radius: 12px; padding: 24px 48px; background: var(--accent-glow);">
+    <p style="font-size: 24px; font-weight: 700; text-align: center;">让每个 PM 都能在 5 分钟内，把想清楚的事说明白。</p>
+  </div>
+  <div class="page-num">12 / 12</div>
+</div>
+
+</div><!-- /stage -->
+
+<!-- Debug Panel -->
+<div class="debug-panel" id="debugPanel">
+  <h4>调试面板 (D)</h4>
+  <div class="debug-row"><label>主题色</label><input type="color" id="accentPicker" value="#FF5722"></div>
+  <div class="debug-row"><label>字号</label><input type="range" id="fontScale" min="80" max="120" value="100"><span id="fontVal">100%</span></div>
+  <div class="debug-row"><label>间距</label><input type="range" id="spaceScale" min="80" max="120" value="100"><span id="spaceVal">100%</span></div>
+  <div style="margin-top: 14px; display: flex; gap: 8px;">
+    <button class="debug-btn" onclick="exportHTML()">导出 HTML</button>
+    <button class="debug-btn ghost" onclick="resetAll()">重置</button>
+  </div>
+</div>
+
+<div class="nav-hint" id="navHint">← → 翻页 · E 编辑 · D 调试面板</div>
+
+<script>
+const stage = document.getElementById('stage');
+const slides = stage.querySelectorAll('.slide');
+const progress = document.getElementById('progress');
+const debugPanel = document.getElementById('debugPanel');
+const editInd = document.getElementById('editInd');
+let current = 0;
+let editMode = false;
+
+// Scale stage to viewport
+function scaleStage() {
+  const sw = window.innerWidth, sh = window.innerHeight;
+  const scale = Math.min(sw / 1920, sh / 1080);
+  stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+}
+scaleStage();
+window.addEventListener('resize', scaleStage);
+
+function goTo(i) {
+  if (i < 0 || i >= slides.length) return;
+  slides[current].classList.remove('active');
+  current = i;
+  slides[current].classList.add('active');
+  progress.style.width = ((current + 1) / slides.length * 100) + '%';
+}
+
+// Navigation
+document.addEventListener('keydown', e => {
+  if (editMode && e.key !== 'e' && e.key !== 'E') return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); goTo(current - 1); }
+  else if (e.key === 'e' || e.key === 'E') { toggleEdit(); }
+  else if (e.key === 'd' || e.key === 'D') { debugPanel.classList.toggle('visible'); }
+});
+
+document.addEventListener('click', e => {
+  if (editMode) return;
+  if (e.target.closest('.debug-panel')) return;
+  const x = e.clientX / window.innerWidth;
+  if (x > 0.65) goTo(current + 1);
+  else if (x < 0.35) goTo(current - 1);
+});
+
+// Edit mode
+function toggleEdit() {
+  editMode = !editMode;
+  document.body.classList.toggle('edit-mode', editMode);
+  editInd.classList.toggle('visible', editMode);
+  const els = stage.querySelectorAll('h1, h2, h3, p, .card-title, .card-desc, .fn-title, .fn-desc, td, .stat-num, .stat-label, .sb-name, .sb-role');
+  els.forEach(el => el.contentEditable = editMode ? 'true' : 'false');
+}
+
+// Save with Ctrl+S
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+    e.preventDefault();
+    localStorage.setItem('slide-edits', stage.innerHTML);
+  }
+});
+
+// Restore edits
+const saved = localStorage.getItem('slide-edits');
+if (saved) stage.innerHTML = saved;
+
+// Debug controls
+document.getElementById('accentPicker').addEventListener('input', e => {
+  document.documentElement.style.setProperty('--accent', e.target.value);
+  document.documentElement.style.setProperty('--accent-glow', e.target.value + '1f');
+});
+
+document.getElementById('fontScale').addEventListener('input', e => {
+  stage.style.fontSize = e.target.value + '%';
+  document.getElementById('fontVal').textContent = e.target.value + '%';
+});
+
+document.getElementById('spaceScale').addEventListener('input', e => {
+  stage.style.setProperty('--space-scale', e.target.value / 100);
+  document.getElementById('spaceVal').textContent = e.target.value + '%';
+});
+
+function exportHTML() {
+  const blob = new Blob([document.documentElement.outerHTML], {type: 'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'demo-skill-edited.html';
+  a.click();
+}
+
+function resetAll() {
+  localStorage.removeItem('slide-edits');
+  location.reload();
+}
+
+// Hide nav hint
+setTimeout(() => { document.getElementById('navHint').style.opacity = '0'; }, 5000);
+
+// Progress init
+progress.style.width = (1 / slides.length * 100) + '%';
+</script>
+</body>
+</html>
